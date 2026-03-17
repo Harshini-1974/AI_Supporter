@@ -4,7 +4,9 @@ pipeline {
     stages {
         stage('Clone Repository') {
             steps {
-                git branch: 'main', url: 'https://github.com/KavyadarshiniM/ai-customer-support.git'
+                git branch: 'main',
+                    credentialsId: 'github-credentials',
+                    url: 'https://github.com/KavyadarshiniM/ai-customer-support.git'
             }
         }
 
@@ -29,8 +31,7 @@ pipeline {
 
     post {
         failure {
-            echo 'Pipeline failed! Stopping containers...'
-            sh 'docker compose down'
+            echo 'Pipeline failed!'
         }
         success {
             echo 'All services are up and running!'
