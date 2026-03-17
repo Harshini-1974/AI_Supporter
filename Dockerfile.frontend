@@ -1,20 +1,7 @@
-# Use official Node image
 FROM node:18-alpine
-
-# Set working directory inside container
 WORKDIR /app
-
-# Copy package files
-COPY package.json package-lock.json ./
-
-# Install dependencies
+COPY frontend/package.json frontend/package-lock.json ./
 RUN npm install
-
-# Copy all frontend files
-COPY . .
-
-# Expose port 5173
+COPY frontend/ .
 EXPOSE 5173
-
-# Command to run the Vite dev server
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
